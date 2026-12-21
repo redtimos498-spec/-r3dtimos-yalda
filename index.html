@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b18">
+<title>شب یلدا مبارک | R3DTIMOS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#120b16;--card:#211323;--red:#c52b43;--gold:#e7bd72;--cream:#fff0d6;--muted:#c8b7bd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -10%,#57202e 0%,#24101f 42%,#100a15 78%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#f5d89c 1px,transparent 1px);background-size:35px 35px}
+.wrap{width:min(720px,92%);margin:0 auto;padding:38px 0 28px;position:relative}
+.hero{text-align:center;padding:22px 10px 26px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:.78rem}
+h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.35;margin:10px 0;color:#ffe4b4;text-shadow:0 4px 24px #d13c4b66}
+.subtitle{color:#e8cbd0;font-size:1.03rem;line-height:2}
+.pomegranate{font-size:3.3rem;filter:drop-shadow(0 8px 18px #d52d4a55);margin:8px 0}
+.panel{background:linear-gradient(145deg,#2c1729ed,#1b101fee);border:1px solid #d5a45b55;border-radius:24px;padding:24px;margin:18px 0;box-shadow:0 18px 55px #0005}
+.panel h2{margin:0 0 12px;color:var(--gold);font-size:1.25rem}
+.panel p{color:var(--muted);line-height:2;margin:8px 0}
+.music{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 20px;font-weight:700;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.music button,.fortune-btn{background:linear-gradient(135deg,#d74654,#9f1f3a);color:white;box-shadow:0 8px 22px #b82b4550}
+#musicState{font-size:.85rem;color:#cdb9c0}
+.fortune-box{min-height:155px;border:1px dashed #d8aa6b77;border-radius:18px;padding:20px;margin:18px 0;text-align:center;display:grid;place-items:center;background:#120b164d}
+#fortuneText{font-size:1.05rem;line-height:2.2;color:#ffedcf}
+#fortuneNumber{color:var(--gold);font-size:.78rem;margin-bottom:8px}
+.fortune-btn{width:100%;padding:15px}
+.hint{text-align:center;font-size:.8rem;color:#a9949d;margin-top:12px}
+footer{text-align:center;padding:24px 10px 12px;color:#d9b6a0;line-height:2}
+.signature{font-weight:800;color:var(--gold);font-size:1.08rem;letter-spacing:1px}
+.spark{color:#e9b86c}
+@media(max-width:480px){.panel{padding:19px}.music{align-items:flex-start}.wrap{padding-top:20px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">A NIGHT OF WARMTH • ۱۴۰۵</div>
+    <div class="pomegranate">🍉 ❤️</div>
+    <h1>شب یلدا مبارک</h1>
+    <div class="subtitle">بلندترین شب سال، بهانه‌ای برای نزدیک‌تر شدن دل‌هاست.<br>امیدوارم دلتان گرم، لبخندتان ماندگار و روزهایتان روشن باشد.</div>
+  </header>
+
+  <section class="panel music">
+    <div>
+      <h2>🎶 نوای ایرانی شب یلدا</h2>
+      <p>یک ملودی بی‌کلام و اختصاصی با حال‌وهوای موسیقی سنتی ایرانی</p>
+      <div id="musicState">برای شنیدن نوای یلدایی، دکمه پخش را لمس کنید.</div>
+    </div>
+    <button id="musicButton" type="button">▶ پخش موسیقی</button>
+  </section>
+
+  <section class="panel">
+    <h2>🔮 فال یلدایی شما</h2>
+    <p>نیت کن و بعد دکمه را بزن؛ هر بار یک فال تازه و اتفاقی برایت باز می‌شود.</p>
+    <div class="fortune-box" aria-live="polite">
+      <div>
+        <div id="fortuneNumber">🍃 فال شما هنوز باز نشده</div>
+        <div id="fortuneText">برای دیدن فال، دکمه پایین را لمس کنید.</div>
+      </div>
+    </div>
+    <button class="fortune-btn" id="fortuneButton" type="button">✨ فال من را بگیر</button>
+    <div class="hint">با هر بار کلیک، یک فال متفاوت نمایش داده می‌شود.</div>
+  </section>
+
+  <footer>
+    <div class="spark">✦ ✧ ✦</div>
+    شبی پر از عشق، آرامش و اتفاق‌های قشنگ برایتان آرزو دارم.
+    <div class="signature">ارادتمند شما R3DTIMOS</div>
+  </footer>
+</main>
+<script>
+const fortunes = [
+"به‌زودی دری تازه به رویت باز می‌شود؛ با امید قدم بردار و فرصت را دست‌کم نگیر.",
+"صبوری‌ات بی‌ثمر نمی‌ماند. چیزی که برایش تلاش کرده‌ای، آرام‌آرام به تو نزدیک می‌شود.",
+"یک گفت‌وگوی صمیمی می‌تواند دلخوری قدیمی را کم‌رنگ کند؛ این بار با مهربانی آغاز کن.",
+"خبر خوش شاید از راهی برسد که انتظارش را نداری؛ دلت را به روزهای روشن بسپار.",
+"در مسیر تازه‌ای قرار می‌گیری؛ به توانایی‌هایت اعتماد کن، اما با فکر و برنامه پیش برو.",
+"آرزویی که در دل نگه داشته‌ای ارزش دنبال‌کردن دارد؛ قدم کوچک امروز، شروع بزرگی است.",
+"روزهای سرد هم می‌گذرند؛ گرمای محبت آدم‌های خوب را نزدیک خودت نگه دار.",
+"زمان آن رسیده کمی بیشتر به خودت فرصت بدهی؛ آرامش هم بخشی از موفقیت است.",
+"یک فرصت خوب در راه است؛ نشانه‌ها را ببین و برای انتخاب درست عجله نکن.",
+"دل روشن، راه روشن می‌سازد؛ امشب را با امید به فردایی بهتر به پایان برسان.",
+"اگر راهی دشوار شده، شاید وقت تغییر روش باشد، نه کنار گذاشتن رؤیا.",
+"محبتت را دریغ نکن؛ خوبی‌ای که بی‌چشم‌داشت می‌کنی، جهان را زیباتر می‌کند."
+];
+let lastIndex = -1;
+document.getElementById('fortuneButton').addEventListener('click', () => {
+  let index;
+  do { index = Math.floor(Math.random() * fortunes.length); } while (fortunes.length > 1 && index === lastIndex);
+  lastIndex = index;
+  document.getElementById('fortuneNumber').textContent = `فال شمارهٔ ${index + 1}`;
+  document.getElementById('fortuneText').textContent = fortunes[index];
+});
+
+// ملودی ساخته‌شده برای این صفحه؛ الهام‌گرفته از رنگ‌وبوی موسیقی سنتی ایرانی.
+let audioContext, master, melodyTimer, noteIndex = 0, playing = false;
+const scale = [220.00,246.94,261.63,293.66,329.63,349.23,392.00,440.00];
+const melody = [0,2,3,4,3,2,1,2,0,2,4,5,4,3,2,0];
+function pluck(freq, start, duration, volume=0.11) {
+  const osc = audioContext.createOscillator();
+  const overtone = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  const overtoneGain = audioContext.createGain();
+  osc.type = 'triangle'; osc.frequency.setValueAtTime(freq,start);
+  overtone.type = 'sine'; overtone.frequency.setValueAtTime(freq*2.01,start);
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(volume,start+0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+  overtoneGain.gain.setValueAtTime(0.0001,start);
+  overtoneGain.gain.exponentialRampToValueAtTime(volume*0.22,start+0.012);
+  overtoneGain.gain.exponentialRampToValueAtTime(0.0001,start+duration*0.65);
+  osc.connect(gain); gain.connect(master);
+  overtone.connect(overtoneGain); overtoneGain.connect(master);
+  osc.start(start); overtone.start(start);
+  osc.stop(start+duration+0.03); overtone.stop(start+duration+0.03);
+}
+function playPhrase() {
+  const now = audioContext.currentTime;
+  const step = melody[noteIndex % melody.length];
+  pluck(scale[step],now,0.72,0.10);
+  if (noteIndex % 4 === 0) pluck(scale[(step+3)%scale.length]/2,now,1.05,0.055);
+  if (noteIndex % 4 === 2) pluck(scale[(step+5)%scale.length]/2,now,0.9,0.035);
+  noteIndex++;
+}
+async function toggleMusic() {
+  const button = document.getElementById('musicButton');
+  const state = document.getElementById('musicState');
+  if (!audioContext) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) { state.textContent = 'مرورگر شما از پخش موسیقی پشتیبانی نمی‌کند.'; return; }
+    audioContext = new AudioCtx();
+    master = audioContext.createGain(); master.gain.value = 0.55; master.connect(audioContext.destination);
+  }
+  if (playing) {
+    clearInterval(melodyTimer); await audioContext.suspend();
+    playing = false; button.textContent = '▶ ادامه موسیقی'; state.textContent = 'موسیقی متوقف شد.';
+  } else {
+    await audioContext.resume();
+    playPhrase(); melodyTimer = setInterval(playPhrase, 520);
+    playing = true; button.textContent = 'Ⅱ توقف موسیقی'; state.textContent = 'در حال پخش ملودی ایرانی یلدا…';
+  }
+}
+document.getElementById('musicButton').addEventListener('click', toggleMusic);
+</script>
+</body>
+</html>
