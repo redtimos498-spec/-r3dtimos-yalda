@@ -3,130 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#160b18">
-<title>شب یلدا مبارک | R3DTIMOS</title>
+<meta name="theme-color" content="#250b18">
+<title>شب یلدات مبارک | R3DTIMOS</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{--bg:#120b16;--card:#211323;--red:#c52b43;--gold:#e7bd72;--cream:#fff0d6;--muted:#c8b7bd}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--wine:#310d20;--wine2:#57152d;--gold:#e8c27a;--cream:#fff2d8}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -10%,#57202e 0%,#24101f 42%,#100a15 78%);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#f5d89c 1px,transparent 1px);background-size:35px 35px}
-.wrap{width:min(720px,92%);margin:0 auto;padding:38px 0 28px;position:relative}
-.hero{text-align:center;padding:22px 10px 26px}
-.eyebrow{color:var(--gold);letter-spacing:3px;font-size:.78rem}
-h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.35;margin:10px 0;color:#ffe4b4;text-shadow:0 4px 24px #d13c4b66}
-.subtitle{color:#e8cbd0;font-size:1.03rem;line-height:2}
-.pomegranate{font-size:3.3rem;filter:drop-shadow(0 8px 18px #d52d4a55);margin:8px 0}
-.panel{background:linear-gradient(145deg,#2c1729ed,#1b101fee);border:1px solid #d5a45b55;border-radius:24px;padding:24px;margin:18px 0;box-shadow:0 18px 55px #0005}
-.panel h2{margin:0 0 12px;color:var(--gold);font-size:1.25rem}
-.panel p{color:var(--muted);line-height:2;margin:8px 0}
-.music{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 20px;font-weight:700;transition:.2s}
+body{margin:0;min-height:100vh;font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#6b1b37 0%,#310d20 48%,#160811 100%);display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:260px;height:260px;border:1px solid #e8c27a22;border-radius:50%;pointer-events:none}
+body:before{top:-130px;right:-100px;box-shadow:0 0 0 22px #e8c27a08,0 0 0 44px #e8c27a06}
+body:after{bottom:-150px;left:-100px;box-shadow:0 0 0 22px #e8c27a08,0 0 0 44px #e8c27a06}
+.card{width:min(100%,560px);text-align:center;padding:38px 26px 30px;border:1px solid #e8c27a66;border-radius:28px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 24px 80px #0008;backdrop-filter:blur(8px);position:relative}
+.ornament{color:var(--gold);font-size:25px;letter-spacing:12px;margin-bottom:12px}
+h1{font-size:clamp(30px,8vw,48px);margin:8px 0;color:var(--gold);font-weight:800;text-shadow:0 4px 24px #e8a64b44}
+.subtitle{font-size:15px;line-height:2;color:#f8dfc7;margin:12px auto 22px;max-width:420px}
+.pomegranate{font-size:66px;filter:drop-shadow(0 8px 16px #0006);margin:6px 0}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#e8c27a99,transparent);margin:24px 0}
+button{font-family:inherit;border:1px solid var(--gold);border-radius:999px;padding:12px 24px;background:linear-gradient(135deg,#e8c27a,#b77b39);color:#2b0b19;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 22px #0004;transition:.2s}
 button:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.music button,.fortune-btn{background:linear-gradient(135deg,#d74654,#9f1f3a);color:white;box-shadow:0 8px 22px #b82b4550}
-#musicState{font-size:.85rem;color:#cdb9c0}
-.fortune-box{min-height:155px;border:1px dashed #d8aa6b77;border-radius:18px;padding:20px;margin:18px 0;text-align:center;display:grid;place-items:center;background:#120b164d}
-#fortuneText{font-size:1.05rem;line-height:2.2;color:#ffedcf}
-#fortuneNumber{color:var(--gold);font-size:.78rem;margin-bottom:8px}
-.fortune-btn{width:100%;padding:15px}
-.hint{text-align:center;font-size:.8rem;color:#a9949d;margin-top:12px}
-footer{text-align:center;padding:24px 10px 12px;color:#d9b6a0;line-height:2}
-.signature{font-weight:800;color:var(--gold);font-size:1.08rem;letter-spacing:1px}
-.spark{color:#e9b86c}
-@media(max-width:480px){.panel{padding:19px}.music{align-items:flex-start}.wrap{padding-top:20px}}
+.secondary{background:transparent;color:var(--gold);box-shadow:none;margin-top:12px}
+#fortune{display:none;margin:20px auto 0;padding:16px;border:1px dashed #e8c27a88;border-radius:16px;line-height:2;color:#ffe8bd}
+.music{margin:18px auto 0;padding:16px;border-radius:18px;background:#16081166;border:1px solid #e8c27a44}
+.music p{margin:0 0 12px;color:#f8dfc7;font-size:14px}
+audio{width:100%;height:42px;filter:sepia(.25) saturate(.8)}
+footer{margin-top:26px;color:#d9b78c;font-size:13px;letter-spacing:1px}
+.small{font-size:12px;color:#d8bca7;margin-top:8px}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header class="hero">
-    <div class="eyebrow">A NIGHT OF WARMTH • ۱۴۰۵</div>
-    <div class="pomegranate">🍉 ❤️</div>
-    <h1>شب یلدا مبارک</h1>
-    <div class="subtitle">بلندترین شب سال، بهانه‌ای برای نزدیک‌تر شدن دل‌هاست.<br>امیدوارم دلتان گرم، لبخندتان ماندگار و روزهایتان روشن باشد.</div>
-  </header>
-
-  <section class="panel music">
-    <div>
-      <h2>🎶 آخ تو شب یلدای منی</h2>
-      <p>علی مولایی • شب طولانی</p>
-      <div id="musicState">برای پخش آهنگ، دکمه پخش را لمس کنید.</div>
-    </div>
-    <button id="musicButton" type="button" onclick="toggleYaldaSong()">▶ پخش آهنگ</button>
-    <div id="songPlayer" style="display:none;width:100%;margin-top:12px">
-      <iframe id="yaldaYouTube" width="100%" height="190"
-        src="about:blank"
-        title="Ali Molaei - Shabe Yalda" frameborder="0"
-        allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <div class="hint">اگر پخش درون صفحه در دسترس نبود، از گزینه بازکردن در YouTube استفاده کن.</div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>🔮 فال یلدایی شما</h2>
-    <p>نیت کن و بعد دکمه را بزن؛ هر بار یک فال تازه و اتفاقی برایت باز می‌شود.</p>
-    <div class="fortune-box" aria-live="polite">
-      <div>
-        <div id="fortuneNumber">🍃 فال شما هنوز باز نشده</div>
-        <div id="fortuneText">برای دیدن فال، دکمه پایین را لمس کنید.</div>
-      </div>
-    </div>
-    <button class="fortune-btn" id="fortuneButton" type="button">✨ فال من را بگیر</button>
-    <div class="hint">با هر بار کلیک، یک فال متفاوت نمایش داده می‌شود.</div>
-  </section>
-
-  <footer>
-    <div class="spark">✦ ✧ ✦</div>
-    شبی پر از عشق، آرامش و اتفاق‌های قشنگ برایتان آرزو دارم.
-    <div class="signature">ارادتمند شما R3DTIMOS</div>
-  </footer>
+<main class="card">
+  <div class="ornament">✦ ❈ ✦</div>
+  <div class="pomegranate">🍉</div>
+  <h1>شب یلدات مبارک</h1>
+  <p class="subtitle">بلندترین شب سال هم با لبخند تو کوتاه می‌شود؛<br>امیدوارم دلت همیشه گرم، روزگارت روشن و لحظه‌هایت پر از عشق باشد.</p>
+  <div class="rule"></div>
+  <button id="musicBtn" type="button">▶ پخش آهنگ شب یلدا</button>
+  <div class="music">
+    <p>🎵 حامد محضرنیا — شب یلدامو کل آرزوهامو (ریمیکس)</p>
+    <audio id="song" controls preload="metadata">
+      <source src="yalda-song.mp3" type="audio/mpeg">
+      مرورگر شما از پخش فایل صوتی پشتیبانی نمی‌کند.
+    </audio>
+    <div class="small">برای شروع پخش، دکمه پخش را لمس کن.</div>
+  </div>
+  <div class="rule"></div>
+  <button class="secondary" id="fortuneBtn" type="button">🍉 فال یلدایی من</button>
+  <div id="fortune"></div>
+  <footer>ارادتمند شما R3DTIMOS</footer>
 </main>
 <script>
-const fortunes = [
-"به‌زودی دری تازه به رویت باز می‌شود؛ با امید قدم بردار و فرصت را دست‌کم نگیر.",
-"صبوری‌ات بی‌ثمر نمی‌ماند. چیزی که برایش تلاش کرده‌ای، آرام‌آرام به تو نزدیک می‌شود.",
-"یک گفت‌وگوی صمیمی می‌تواند دلخوری قدیمی را کم‌رنگ کند؛ این بار با مهربانی آغاز کن.",
-"خبر خوش شاید از راهی برسد که انتظارش را نداری؛ دلت را به روزهای روشن بسپار.",
-"در مسیر تازه‌ای قرار می‌گیری؛ به توانایی‌هایت اعتماد کن، اما با فکر و برنامه پیش برو.",
-"آرزویی که در دل نگه داشته‌ای ارزش دنبال‌کردن دارد؛ قدم کوچک امروز، شروع بزرگی است.",
-"روزهای سرد هم می‌گذرند؛ گرمای محبت آدم‌های خوب را نزدیک خودت نگه دار.",
-"زمان آن رسیده کمی بیشتر به خودت فرصت بدهی؛ آرامش هم بخشی از موفقیت است.",
-"یک فرصت خوب در راه است؛ نشانه‌ها را ببین و برای انتخاب درست عجله نکن.",
-"دل روشن، راه روشن می‌سازد؛ امشب را با امید به فردایی بهتر به پایان برسان.",
-"اگر راهی دشوار شده، شاید وقت تغییر روش باشد، نه کنار گذاشتن رؤیا.",
-"محبتت را دریغ نکن؛ خوبی‌ای که بی‌چشم‌داشت می‌کنی، جهان را زیباتر می‌کند."
-];
-let lastIndex = -1;
-document.getElementById('fortuneButton').addEventListener('click', () => {
-  let index;
-  do { index = Math.floor(Math.random() * fortunes.length); } while (fortunes.length > 1 && index === lastIndex);
-  lastIndex = index;
-  document.getElementById('fortuneNumber').textContent = `فال شمارهٔ ${index + 1}`;
-  document.getElementById('fortuneText').textContent = fortunes[index];
+const song=document.getElementById('song');
+const musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{
+  if(song.paused){try{await song.play();musicBtn.textContent='Ⅱ توقف آهنگ';}catch(e){musicBtn.textContent='▶ برای پخش، دکمه داخل پلیر را بزن';}}
+  else{song.pause();musicBtn.textContent='▶ ادامه آهنگ';}
 });
-
-
-let yaldaPlaying = false;
-function toggleYaldaSong() {
-  const player = document.getElementById('songPlayer');
-  const button = document.getElementById('musicButton');
-  const state = document.getElementById('musicState');
-  if (!yaldaPlaying) {
-    player.style.display = 'block';
-    document.getElementById('yaldaYouTube').src =
-      'https://www.youtube-nocookie.com/embed/oBFjt1DNteg?autoplay=1&enablejsapi=1&rel=0';
-    button.textContent = 'Ⅱ توقف / بستن پلیر';
-    state.textContent = 'در حال تلاش برای پخش آهنگ…';
-    yaldaPlaying = true;
-  } else {
-    const frame = document.getElementById('yaldaYouTube');
-    frame.src = frame.src;
-    player.style.display = 'none';
-    button.textContent = '▶ پخش آهنگ';
-    state.textContent = 'پخش آهنگ متوقف شد.';
-    yaldaPlaying = false;
-  }
-}
+song.addEventListener('play',()=>musicBtn.textContent='Ⅱ توقف آهنگ');
+song.addEventListener('pause',()=>musicBtn.textContent='▶ پخش آهنگ شب یلدا');
+const fortunes=[
+'دلت را به روشنایی بسپار؛ روزهای خوب در راه‌اند.',
+'آنچه با صبر و امید می‌کاری، روزی به بار می‌نشیند.',
+'خبر خوشی می‌رسد؛ لبخندت را آماده نگه دار.',
+'راهی که با دل پاک آغاز شود، به آرامش می‌رسد.',
+'امسال برای آرزوهایت قدمی محکم بردار؛ فرصت نزدیک است.',
+'گره‌ای که مدت‌ها ذهنت را مشغول کرده، آرام‌آرام باز می‌شود.',
+'قدر لحظه‌های کوچک را بدان؛ خوشبختی همان‌جاست.'
+];
+let last=-1;
+document.getElementById('fortuneBtn').addEventListener('click',()=>{
+ let n;do{n=Math.floor(Math.random()*fortunes.length)}while(n===last);
+ last=n;const box=document.getElementById('fortune');box.textContent=fortunes[n];box.style.display='block';
+});
 </script>
 </body>
 </html>
