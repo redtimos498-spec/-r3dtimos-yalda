@@ -47,11 +47,19 @@ footer{text-align:center;padding:24px 10px 12px;color:#d9b6a0;line-height:2}
 
   <section class="panel music">
     <div>
-      <h2>🎶 نوای ایرانی شب یلدا</h2>
-      <p>یک ملودی بی‌کلام و اختصاصی با حال‌وهوای موسیقی سنتی ایرانی</p>
-      <div id="musicState">برای شنیدن نوای یلدایی، دکمه پخش را لمس کنید.</div>
+      <h2>🎶 آخ تو شب یلدای منی</h2>
+      <p>علی مولایی • شب طولانی</p>
+      <div id="musicState">برای پخش آهنگ، دکمه پخش را لمس کنید.</div>
     </div>
-    <button id="musicButton" type="button">▶ پخش موسیقی</button>
+    <button id="musicButton" type="button" onclick="toggleYaldaSong()">▶ پخش آهنگ</button>
+    <div id="songPlayer" style="display:none;width:100%;margin-top:12px">
+      <iframe id="yaldaYouTube" width="100%" height="190"
+        src="about:blank"
+        title="Ali Molaei - Shabe Yalda" frameborder="0"
+        allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="hint">اگر پخش درون صفحه در دسترس نبود، از گزینه بازکردن در YouTube استفاده کن.</div>
+    </div>
   </section>
 
   <section class="panel">
@@ -97,55 +105,28 @@ document.getElementById('fortuneButton').addEventListener('click', () => {
   document.getElementById('fortuneText').textContent = fortunes[index];
 });
 
-// ملودی ساخته‌شده برای این صفحه؛ الهام‌گرفته از رنگ‌وبوی موسیقی سنتی ایرانی.
-let audioContext, master, melodyTimer, noteIndex = 0, playing = false;
-const scale = [220.00,246.94,261.63,293.66,329.63,349.23,392.00,440.00];
-const melody = [0,2,3,4,3,2,1,2,0,2,4,5,4,3,2,0];
-function pluck(freq, start, duration, volume=0.11) {
-  const osc = audioContext.createOscillator();
-  const overtone = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  const overtoneGain = audioContext.createGain();
-  osc.type = 'triangle'; osc.frequency.setValueAtTime(freq,start);
-  overtone.type = 'sine'; overtone.frequency.setValueAtTime(freq*2.01,start);
-  gain.gain.setValueAtTime(0.0001,start);
-  gain.gain.exponentialRampToValueAtTime(volume,start+0.012);
-  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
-  overtoneGain.gain.setValueAtTime(0.0001,start);
-  overtoneGain.gain.exponentialRampToValueAtTime(volume*0.22,start+0.012);
-  overtoneGain.gain.exponentialRampToValueAtTime(0.0001,start+duration*0.65);
-  osc.connect(gain); gain.connect(master);
-  overtone.connect(overtoneGain); overtoneGain.connect(master);
-  osc.start(start); overtone.start(start);
-  osc.stop(start+duration+0.03); overtone.stop(start+duration+0.03);
-}
-function playPhrase() {
-  const now = audioContext.currentTime;
-  const step = melody[noteIndex % melody.length];
-  pluck(scale[step],now,0.72,0.10);
-  if (noteIndex % 4 === 0) pluck(scale[(step+3)%scale.length]/2,now,1.05,0.055);
-  if (noteIndex % 4 === 2) pluck(scale[(step+5)%scale.length]/2,now,0.9,0.035);
-  noteIndex++;
-}
-async function toggleMusic() {
+
+let yaldaPlaying = false;
+function toggleYaldaSong() {
+  const player = document.getElementById('songPlayer');
   const button = document.getElementById('musicButton');
   const state = document.getElementById('musicState');
-  if (!audioContext) {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) { state.textContent = 'مرورگر شما از پخش موسیقی پشتیبانی نمی‌کند.'; return; }
-    audioContext = new AudioCtx();
-    master = audioContext.createGain(); master.gain.value = 0.55; master.connect(audioContext.destination);
-  }
-  if (playing) {
-    clearInterval(melodyTimer); await audioContext.suspend();
-    playing = false; button.textContent = '▶ ادامه موسیقی'; state.textContent = 'موسیقی متوقف شد.';
+  if (!yaldaPlaying) {
+    player.style.display = 'block';
+    document.getElementById('yaldaYouTube').src =
+      'https://www.youtube-nocookie.com/embed/oBFjt1DNteg?autoplay=1&enablejsapi=1&rel=0';
+    button.textContent = 'Ⅱ توقف / بستن پلیر';
+    state.textContent = 'در حال تلاش برای پخش آهنگ…';
+    yaldaPlaying = true;
   } else {
-    await audioContext.resume();
-    playPhrase(); melodyTimer = setInterval(playPhrase, 520);
-    playing = true; button.textContent = 'Ⅱ توقف موسیقی'; state.textContent = 'در حال پخش ملودی ایرانی یلدا…';
+    const frame = document.getElementById('yaldaYouTube');
+    frame.src = frame.src;
+    player.style.display = 'none';
+    button.textContent = '▶ پخش آهنگ';
+    state.textContent = 'پخش آهنگ متوقف شد.';
+    yaldaPlaying = false;
   }
 }
-document.getElementById('musicButton').addEventListener('click', toggleMusic);
 </script>
 </body>
 </html>
